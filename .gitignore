@@ -1,0 +1,5 @@
+node_modules
+.next
+data/progress.json
+data/test-progress.json
+.env.local
