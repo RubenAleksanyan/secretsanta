@@ -184,10 +184,16 @@ input.short-code { letter-spacing: .2em; text-transform: uppercase; }
   .icon-button { font-size: 0; min-width: 38px; }.icon-button span { font-size: 15px; }.adventure h1 { font-size: 20px; }.lights { gap: 8px; }.score-card dl { grid-template-columns: 1fr; }.quest-log { padding: 17px 11px; }.quest-log li strong { font-size: 10px; }
 }
 
+.sheet .start-instructions {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.start-instructions span { display: block; }
 .start-url {
   max-width: 100%;
   color: #10202e;
-  font: 600 14px/1.5 var(--body);
+  font: 700 17px/1.5 var(--body);
+  text-decoration: none;
   overflow-wrap: anywhere;
 }
 
@@ -244,6 +250,7 @@ input.short-code { letter-spacing: .2em; text-transform: uppercase; }
 }
 
 @media print {
+  .start-url { color: #000; font-size: 13pt; }
   @page { size: A4 portrait; margin: 10mm; }
   body, .kit-page { background: white !important; }
   .no-print { display: none !important; }

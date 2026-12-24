@@ -111,6 +111,7 @@ try {
   assert.match(easyKit.headers.get("cache-control"), /no-store/);
   const easyHtml = await easyKit.text();
   for (const html of [printableHtml, easyHtml]) {
+    assert.match(html, /type this address in your browser/);
     const links = Array.from(html.matchAll(/<a class="start-url" href="([^"]+)">([^<]+)<\/a>/g));
     assert.deepEqual(links.map((link) => [link[1], link[2]]), [[payloads[0], payloads[0]]]);
   }

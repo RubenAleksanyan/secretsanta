@@ -52,6 +52,10 @@ export async function AuthedKit({ easy }: { easy: boolean }) {
         <p lang="en">{START_CARD.en}</p>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="qr" src={startQr} alt="" />
+        <p className="start-instructions">
+          <span lang="hy">Սկանավորիր QR կոդը կամ մուտքագրիր այս հասցեն դիտարկիչում։</span>
+          <span lang="en">Scan the QR code or type this address in your browser.</span>
+        </p>
         <a className="start-url" href={startUrl}>{startUrl}</a>
       </article>
 
