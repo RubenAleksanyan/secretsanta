@@ -1,12 +1,13 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "crypto";
 
-export function expectedPassphrase() {
-  return process.env.CARDS_PASSPHRASE || "snow-ledger-2026";
+function expectedPassphrase() {
+  return process.env.CARDS_PASSPHRASE;
 }
 
 export function passphraseOk(input: string) {
   const expected = expectedPassphrase();
+  if (!expected) return false;
   const a = Buffer.from(input);
   const b = Buffer.from(expected);
   if (a.length !== b.length) {
@@ -17,13 +18,15 @@ export function passphraseOk(input: string) {
 }
 
 export function printCookieValue() {
+  const expected = expectedPassphrase();
+  if (!expected) throw new Error("Configure CARDS_PASSPHRASE");
   return createHmac("sha256", "winter-hunt-print-kit")
-    .update(expectedPassphrase())
+    .update(expected)
     .digest("hex");
 }
 
 export function printCookieOk(value: string | undefined) {
-  if (!value) return false;
+  if (!value || !expectedPassphrase()) return false;
   const good = printCookieValue();
   const a = Buffer.from(value);
   const b = Buffer.from(good);
