@@ -17,7 +17,7 @@ const server = spawn(process.execPath, [nextBin, "start", "--hostname", "127.0.0
     ...process.env,
     PROGRESS_SECRET: randomBytes(32).toString("hex"),
     CARDS_PASSPHRASE: testPassphrase,
-    SITE_URL: origin,
+    SITE_URL: "https://secretsanta.smartquest2027.workers.dev/",
   },
   stdio: ["ignore", "pipe", "pipe"],
 });
@@ -104,12 +104,16 @@ try {
     const { data, width, height } = PNG.sync.read(Buffer.from(encoded, "base64"));
     return jsQR(new Uint8ClampedArray(data), width, height)?.data;
   });
-  assert.deepEqual(payloads, [`${origin}/`, "K7NP", "Q2VX", "M4HT", "B9WL", "R3CD"]);
+  assert.deepEqual(payloads, ["https://secretsanta.smartquest2027.workers.dev/", "K7NP", "Q2VX", "M4HT", "B9WL", "R3CD"]);
   assert.doesNotMatch(printableHtml, /localhost|Code · Կոդ|K7NP|Q2VX|M4HT|B9WL|R3CD/);
   assert.match(printableHtml, /storage room/);
   const easyKit = await fetch(`${origin}/print-kit-easy`, { headers: { cookie } });
   assert.match(easyKit.headers.get("cache-control"), /no-store/);
   const easyHtml = await easyKit.text();
+  for (const html of [printableHtml, easyHtml]) {
+    const links = Array.from(html.matchAll(/<a class="start-url" href="([^"]+)">([^<]+)<\/a>/g));
+    assert.deepEqual(links.map((link) => [link[1], link[2]]), [[payloads[0], payloads[0]]]);
+  }
   const printedCodes = Array.from(easyHtml.matchAll(/class="card-code"[^>]*>[^<]*<strong>([^<]+)<\/strong>/g), match => match[1]);
   assert.deepEqual(printedCodes, payloads.slice(1));
   assert.equal(easyHtml.match(/<img\b[^>]*class="qr"/g)?.length, 6);

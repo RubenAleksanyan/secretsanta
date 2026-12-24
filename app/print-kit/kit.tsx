@@ -4,7 +4,7 @@ import { PrintButton } from "./PrintButton";
 import { ResetButton } from "./ResetButton";
 
 function siteOrigin() {
-  return (process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+  return (process.env.SITE_URL || "https://secretsanta.smartquest2027.workers.dev").replace(/\/$/, "");
 }
 
 async function qr(payload: string) {
@@ -52,6 +52,7 @@ export async function AuthedKit({ easy }: { easy: boolean }) {
         <p lang="en">{START_CARD.en}</p>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="qr" src={startQr} alt="" />
+        <a className="start-url" href={startUrl}>{startUrl}</a>
       </article>
 
       {cards.map((card) => (
